@@ -1,0 +1,11 @@
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteBase /
+    
+    # 如果請求的是真實檔案或目錄，直接訪問
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    
+    # 否則重定向到 index.php
+    RewriteRule ^(.*)$ public/index.php [QSA,L]
+</IfModule>
